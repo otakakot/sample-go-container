@@ -14,7 +14,7 @@ RUN --mount=type=cache,id=gomodcache,target=/go/pkg/mod/,sharing=locked \
     --mount=type=bind,target=. \
     CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -ldflags="-s -w" -trimpath -o /bin/server .
 
-FROM cgr.dev/chainguard/static:latest@sha256:fe55470f22d3259488d9d3739168d8f04da67755f0b69382bc26eda4a7d3d327
+FROM cgr.dev/chainguard/static:latest@sha256:9616212efb30553fb3426d2ce6dc82ff0c0199b209052683a76401331b654b80
 
 COPY --from=build /bin/server /bin/
 
